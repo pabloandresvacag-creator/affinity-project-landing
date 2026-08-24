@@ -32,12 +32,23 @@
   .mono{font-family:"Spline Sans Mono","SF Mono",Consolas,monospace}
   .hand{font-family:"Caveat","Comic Sans MS",cursive}
 
+  /* ---------- prototype ribbon ---------- */
+  .proto{
+    background:var(--ink);color:var(--paper);
+    font-family:"Spline Sans Mono",monospace;font-size:12px;letter-spacing:.12em;
+    text-transform:uppercase;text-align:center;padding:7px 12px;
+  }
+  .proto b{color:var(--hl);font-weight:500}
+
+  /* ---------- header ---------- */
   header.site{padding:22px 0}
   header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
   .logo{font-weight:800;font-variation-settings:"wdth" 110;font-size:19px;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
   .logo span{background:linear-gradient(transparent 55%,var(--hl) 55%)}
   .header-cta{font-size:14px;color:var(--ink-soft)}
+  .header-cta strong{color:var(--ink)}
 
+  /* ---------- hero ---------- */
   .hero{padding:34px 0 72px}
   .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
   .eyebrow{
@@ -60,10 +71,18 @@
   .btn{
     display:inline-block;background:var(--ink);color:#fff;text-decoration:none;
     font-weight:700;font-size:16.5px;padding:15px 28px;border:none;cursor:pointer;
-    border-radius:6px;letter-spacing:.01em;
+    border-radius:6px;letter-spacing:.01em;transition:transform .12s ease,box-shadow .12s ease;
+    font-family:inherit;
   }
+  .btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(28,38,33,.22)}
+  .btn:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
   .cta-note{font-size:14px;color:var(--ink-soft)}
+  .hand-note{
+    font-family:"Caveat",cursive;font-size:22px;color:var(--pen);
+    transform:rotate(-2deg);display:inline-block;margin-top:26px;
+  }
 
+  /* ---------- mini CV document ---------- */
   .cv-stage{position:relative;padding-top:8px}
   .cv{
     background:var(--card);border:1px solid var(--line);border-radius:4px;
@@ -71,7 +90,7 @@
     padding:30px 28px;transform:rotate(1.2deg);
     font-size:13.5px;line-height:1.75;color:var(--ink-soft);
   }
-  .cv .cv-name{font-weight:800;color:var(--ink);font-size:16px}
+  .cv .cv-name{font-weight:800;color:var(--ink);font-size:16px;letter-spacing:-.01em}
   .cv .cv-role{font-family:"Spline Sans Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}
   .cv hr{border:none;border-top:1px solid var(--line);margin:12px 0}
   .cv .strike{text-decoration:line-through;text-decoration-color:var(--pen);text-decoration-thickness:2px}
@@ -80,15 +99,17 @@
     position:absolute;font-family:"Caveat",cursive;color:var(--pen);line-height:1.15;
     font-size:19px;pointer-events:none;
   }
-  .ann-1{top:38%;right:-14px;transform:rotate(2.5deg);max-width:150px}
+  .ann-1{top:38%;right:-14px;transform:rotate(2.5deg);max-width:150px;text-align:left}
   .ann-2{bottom:6%;left:-10px;transform:rotate(-3deg)}
   .ann-ok{color:var(--ok)}
   .cv-badge{
-    position:absolute;top:-14px;left:-12px;background:var(--hl);color:var(--ink);
+    display:inline-block;background:var(--hl);color:var(--ink);
     font-family:"Spline Sans Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
-    padding:6px 10px;transform:rotate(-3deg);
+    padding:6px 10px;transform:rotate(-2deg);box-shadow:0 3px 8px rgba(28,38,33,.15);
+    margin-bottom:16px;
   }
 
+  /* ---------- sections ---------- */
   section{padding:64px 0;border-top:1px solid var(--line)}
   .sec-label{
     font-family:"Spline Sans Mono",monospace;font-size:12.5px;letter-spacing:.14em;
@@ -101,21 +122,24 @@
   }
   .sec-intro{color:var(--ink-soft);max-width:40em;margin-bottom:36px}
 
+  /* pasos */
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
   .step{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:26px 24px}
   .step .n{
     font-family:"Spline Sans Mono",monospace;font-size:13px;color:var(--pen);
     display:block;margin-bottom:12px;
   }
-  .step h3{font-size:18px;font-weight:700;margin-bottom:8px}
+  .step h3{font-size:18px;font-weight:700;margin-bottom:8px;letter-spacing:-.01em}
   .step p{font-size:15px;color:var(--ink-soft)}
 
+  /* dimensiones */
   .dims{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;max-width:880px}
   .dim{display:flex;gap:14px;padding:16px 0;border-bottom:1px dashed var(--line);align-items:baseline}
   .dim .tick{color:var(--pen);font-weight:700;font-size:18px;flex:none;font-family:"Caveat",cursive}
   .dim h3{font-size:16.5px;font-weight:700;display:inline}
   .dim p{font-size:14.5px;color:var(--ink-soft);margin-top:2px}
 
+  /* honestidad */
   .honest{
     background:var(--card);border:1px solid var(--line);border-left:4px solid var(--pen);
     border-radius:6px;padding:28px 30px;max-width:760px;
@@ -124,10 +148,12 @@
   .honest p{color:var(--ink-soft);font-size:15.5px}
   .honest p + p{margin-top:8px}
 
+  /* quién soy */
   .who{display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:start;max-width:880px}
   .who-photo{
     width:132px;height:132px;border-radius:50%;background:var(--hl-soft);
     border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+    font-family:"Caveat",cursive;font-size:17px;color:var(--ink-soft);text-align:center;line-height:1.2;
     flex:none;
   }
   .who p{color:var(--ink-soft);max-width:36em}
@@ -137,13 +163,57 @@
     margin:22px 0 0;padding-left:18px;border-left:3px solid var(--hl);
     font-size:19px;line-height:1.5;color:var(--ink);font-weight:500;max-width:30em;
   }
+  blockquote .hand{color:var(--pen);font-size:20px}
 
-  .form-sec{background:var(--ink);color:var(--paper);border-top:none}
-  .form-sec .sec-label{color:var(--hl)}
-  .form-sec h2{color:#fff}
-  .form-sec .sec-intro{color:#B9C2BB}
-  .form-note{font-size:13px;color:#8A958D}
+  /* ---------- form ---------- */
+  .form-sec{background:var(--paper)}
+  .form-card{
+    background:var(--card);border:1px solid var(--line);border-radius:8px;
+    max-width:760px;padding:10px 6px 2px;
+    box-shadow:0 18px 40px -22px rgba(28,38,33,.25);
+  }
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field.full{grid-column:1/-1}
+  label{font-size:13.5px;font-weight:600;letter-spacing:.02em;color:#DCE2DC}
+  label .opt{color:#8A958D;font-weight:400}
+  input[type=text],input[type=email],input[type=tel]{
+    background:#26332C;border:1px solid #3A473F;border-radius:5px;color:#fff;
+    padding:13px 14px;font-size:15.5px;font-family:inherit;
+  }
+  input:focus-visible{outline:2px solid var(--hl);outline-offset:1px;border-color:var(--hl)}
+  input::placeholder{color:#77837A}
+  .file-drop{
+    border:1.5px dashed #4A574E;border-radius:6px;padding:22px;text-align:center;
+    color:#B9C2BB;font-size:15px;cursor:pointer;transition:border-color .15s;background:#232F28;
+  }
+  .file-drop:hover,.file-drop:focus-visible{border-color:var(--hl);outline:none}
+  .file-drop .fake-link{color:var(--hl);text-decoration:underline}
+  .file-drop input{display:none}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#B9C2BB;grid-column:1/-1}
+  .consent input{margin-top:3px;accent-color:var(--hl);width:16px;height:16px;flex:none}
+  .consent a{color:var(--hl)}
+  .btn-yellow{
+    background:var(--hl);color:var(--ink);font-weight:800;font-size:17px;
+    padding:16px 30px;border-radius:6px;border:none;cursor:pointer;font-family:inherit;
+    letter-spacing:.01em;transition:transform .12s ease;grid-column:1/-1;justify-self:start;
+  }
+  .btn-yellow:hover{transform:translateY(-1px)}
+  .btn-yellow:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .form-note{grid-column:1/-1;font-size:13px;color:#8A958D}
 
+  /* confirmación simulada */
+  .confirm{
+    display:none;max-width:760px;background:#26332C;border:1px solid #3A473F;
+    border-left:4px solid var(--hl);border-radius:6px;padding:30px;
+  }
+  .confirm.show{display:block}
+  .confirm h3{color:#fff;font-size:20px;margin-bottom:10px}
+  .confirm p{color:#B9C2BB;font-size:15.5px}
+  .confirm p + p{margin-top:8px}
+  .confirm .hand{color:var(--hl);font-size:21px}
+
+  /* footer */
   footer{padding:36px 0 48px;border-top:1px solid var(--line);color:var(--ink-soft);font-size:13.5px}
   footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   footer a{color:var(--ink-soft)}
@@ -153,11 +223,17 @@
     .cv-stage{max-width:440px}
     .steps{grid-template-columns:1fr}
     .dims{grid-template-columns:1fr}
+    .form-grid{grid-template-columns:1fr}
     .who{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .btn,.btn-yellow{transition:none}
   }
 </style>
 </head>
 <body>
+
 
 <header class="site">
   <div class="wrap">
@@ -180,7 +256,7 @@
 
     <div class="cv-stage">
       <div class="cv-badge">Así se ve tu diagnóstico</div>
-      <div class="cv">
+      <div class="cv" aria-label="Ejemplo ilustrativo de una hoja de vida con anotaciones de revisión">
         <div class="cv-name">Andrea D.</div>
         <div class="cv-role">Aspira a: Coordinadora de proyectos</div>
         <hr>
@@ -202,9 +278,21 @@
     <div class="sec-label">Cómo funciona</div>
     <h2>Así funciona</h2>
     <div class="steps">
-      <div class="step"><span class="n">Paso 1</span><h3>Sube tu hoja de vida</h3><p>En PDF o Word, tal cual la tienes hoy. Nos dices a qué rol aspiras y, si quieres, pegas el link de una vacante real.</p></div>
-      <div class="step"><span class="n">Paso 2</span><h3>La analizamos contra ese rol</h3><p>Mi metodología de revisión (la misma que uso todos los días en selección) corre sobre tu hoja de vida, no sobre una plantilla. Nada genérico.</p></div>
-      <div class="step"><span class="n">Paso 3</span><h3>Recibes tu PDF en el correo</h3><p>Qué está bien, qué te está frenando y las 3 correcciones que más impacto tienen, en orden de prioridad.</p></div>
+      <div class="step">
+        <span class="n">Paso 1</span>
+        <h3>Sube tu hoja de vida</h3>
+        <p>En PDF o Word, tal cual la tienes hoy. Nos dices a qué rol aspiras y, si quieres, pegas el link de una vacante real.</p>
+      </div>
+      <div class="step">
+        <span class="n">Paso 2</span>
+        <h3>La analizamos contra ese rol</h3>
+        <p>Mi metodología de revisión (la misma que uso todos los días en selección) corre sobre tu hoja de vida, no sobre una plantilla. Nada genérico.</p>
+      </div>
+      <div class="step">
+        <span class="n">Paso 3</span>
+        <h3>Recibes tu PDF en el correo</h3>
+        <p>Qué está bien, qué te está frenando y las 3 correcciones que más impacto tienen, en orden de prioridad.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -228,7 +316,7 @@
 
 <section>
   <div class="wrap">
-    <div class="sec-label">Hablemos claro</div>
+    <div class="sec-label">Lo que no hacemos</div>
     <div class="honest">
       <h3>Lo que este diagnóstico no hace</h3>
       <p>No te inventa experiencia. No infla tu porcentaje de alineación para que te sientas bien. No te promete empleo, porque nadie serio puede prometerte eso.</p>
@@ -257,15 +345,18 @@
     <div class="sec-label">Tu diagnóstico</div>
     <h2>Pídelo aquí, llega a tu correo</h2>
     <p class="sec-intro">Llénalo, sube tu archivo y el PDF te llega al correo en unos minutos.</p>
-    <iframe data-tally-src="https://tally.so/embed/ZjrOZB?alignLeft=1&hideTitle=1&dynamicHeight=1" loading="lazy" width="100%" height="600" frameborder="0" marginheight="0" marginwidth="0" title="Pide tu diagnóstico" style="background:#fff;border-radius:8px;max-width:760px"></iframe>
-    <p class="form-note" style="margin-top:14px">Gratis. Tu hoja de vida no se comparte con nadie y se elimina de nuestros sistemas a los 6 meses.</p>
+
+    <div class="form-card">
+      <iframe data-tally-src="https://tally.so/embed/ZjrOZB?alignLeft=1&hideTitle=1&dynamicHeight=1&transparentBackground=1" loading="lazy" width="100%" height="600" frameborder="0" marginheight="0" marginwidth="0" title="Pide tu diagnóstico" style="background:transparent"></iframe>
+    </div>
+    <p class="form-note" style="margin-top:14px;color:var(--ink-soft)">Gratis. Tu hoja de vida no se comparte con nadie y se elimina de nuestros sistemas a los 6 meses.</p>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <div>© 2026 Affinity_Project · una línea de <a href="https://www.affinitytalent.co">Affinity Talent</a> · Colombia</div>
-    <div><a href="mailto:hola@affinitytalent.co">hola@affinitytalent.co</a></div>
+    <div>© 2026 Affinity_Project · una línea de <a href="https://www.affinitytalent.co" style="color:var(--ink-soft)">Affinity Talent</a> · Colombia</div>
+    <div><a href="#politica" id="politica">Política de tratamiento de datos</a> · <a href="mailto:hola@affinitytalent.co">hola@affinitytalent.co</a></div>
   </div>
 </footer>
 
