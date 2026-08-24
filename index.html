@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sube tu hoja de vida y recibe gratis un diagnóstico en PDF con el criterio de un reclutador.">
+<title>Diagnóstico de Hoja de Vida</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Caveat:wght@600;700&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+  :root{
+    --paper:#F6F4EE;
+    --card:#FFFFFF;
+    --ink:#1C2621;
+    --ink-soft:#5A645D;
+    --line:#DFDACB;
+    --hl:#FFE164;
+    --hl-soft:#FFF3B8;
+    --pen:#C6472E;
+    --ok:#2E7D5B;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+  .mono{font-family:"Spline Sans Mono","SF Mono",Consolas,monospace}
+  .hand{font-family:"Caveat","Comic Sans MS",cursive}
+
+  header.site{padding:22px 0}
+  header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .logo{font-weight:800;font-variation-settings:"wdth" 110;font-size:19px;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
+  .logo span{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+  .header-cta{font-size:14px;color:var(--ink-soft)}
+
+  .hero{padding:34px 0 72px}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
+  .eyebrow{
+    font-family:"Spline Sans Mono",monospace;font-size:12.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--ink-soft);margin-bottom:18px;display:flex;gap:10px;align-items:center;
+  }
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--pen);display:inline-block}
+  h1{
+    font-weight:850;font-variation-settings:"wdth" 108;
+    font-size:clamp(34px,4.6vw,52px);line-height:1.06;letter-spacing:-.022em;
+    text-wrap:balance;margin-bottom:22px;
+  }
+  .mark{
+    background:linear-gradient(100deg,transparent 1%,var(--hl) 2%,var(--hl) 96%,transparent 98%);
+    padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone;
+  }
+  .hero p.lead{font-size:19px;color:var(--ink-soft);max-width:34em;margin-bottom:26px}
+  .hero p.lead strong{color:var(--ink);font-weight:600}
+  .cta-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .btn{
+    display:inline-block;background:var(--ink);color:#fff;text-decoration:none;
+    font-weight:700;font-size:16.5px;padding:15px 28px;border:none;cursor:pointer;
+    border-radius:6px;letter-spacing:.01em;
+  }
+  .cta-note{font-size:14px;color:var(--ink-soft)}
+
+  .cv-stage{position:relative;padding-top:8px}
+  .cv{
+    background:var(--card);border:1px solid var(--line);border-radius:4px;
+    box-shadow:0 18px 40px -18px rgba(28,38,33,.28);
+    padding:30px 28px;transform:rotate(1.2deg);
+    font-size:13.5px;line-height:1.75;color:var(--ink-soft);
+  }
+  .cv .cv-name{font-weight:800;color:var(--ink);font-size:16px}
+  .cv .cv-role{font-family:"Spline Sans Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}
+  .cv hr{border:none;border-top:1px solid var(--line);margin:12px 0}
+  .cv .strike{text-decoration:line-through;text-decoration-color:var(--pen);text-decoration-thickness:2px}
+  .cv .hl-line{background:var(--hl-soft)}
+  .cv-ann{
+    position:absolute;font-family:"Caveat",cursive;color:var(--pen);line-height:1.15;
+    font-size:19px;pointer-events:none;
+  }
+  .ann-1{top:38%;right:-14px;transform:rotate(2.5deg);max-width:150px}
+  .ann-2{bottom:6%;left:-10px;transform:rotate(-3deg)}
+  .ann-ok{color:var(--ok)}
+  .cv-badge{
+    position:absolute;top:-14px;left:-12px;background:var(--hl);color:var(--ink);
+    font-family:"Spline Sans Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    padding:6px 10px;transform:rotate(-3deg);
+  }
+
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  .sec-label{
+    font-family:"Spline Sans Mono",monospace;font-size:12.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--pen);margin-bottom:14px;
+  }
+  h2{
+    font-weight:800;font-variation-settings:"wdth" 106;
+    font-size:clamp(26px,3.2vw,36px);letter-spacing:-.018em;line-height:1.12;
+    text-wrap:balance;margin-bottom:18px;max-width:22em;
+  }
+  .sec-intro{color:var(--ink-soft);max-width:40em;margin-bottom:36px}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:26px 24px}
+  .step .n{
+    font-family:"Spline Sans Mono",monospace;font-size:13px;color:var(--pen);
+    display:block;margin-bottom:12px;
+  }
+  .step h3{font-size:18px;font-weight:700;margin-bottom:8px}
+  .step p{font-size:15px;color:var(--ink-soft)}
+
+  .dims{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;max-width:880px}
+  .dim{display:flex;gap:14px;padding:16px 0;border-bottom:1px dashed var(--line);align-items:baseline}
+  .dim .tick{color:var(--pen);font-weight:700;font-size:18px;flex:none;font-family:"Caveat",cursive}
+  .dim h3{font-size:16.5px;font-weight:700;display:inline}
+  .dim p{font-size:14.5px;color:var(--ink-soft);margin-top:2px}
+
+  .honest{
+    background:var(--card);border:1px solid var(--line);border-left:4px solid var(--pen);
+    border-radius:6px;padding:28px 30px;max-width:760px;
+  }
+  .honest h3{font-size:18px;font-weight:800;margin-bottom:10px}
+  .honest p{color:var(--ink-soft);font-size:15.5px}
+  .honest p + p{margin-top:8px}
+
+  .who{display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:start;max-width:880px}
+  .who-photo{
+    width:132px;height:132px;border-radius:50%;background:var(--hl-soft);
+    border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+    flex:none;
+  }
+  .who p{color:var(--ink-soft);max-width:36em}
+  .who p + p{margin-top:12px}
+  .who p strong{color:var(--ink)}
+  blockquote{
+    margin:22px 0 0;padding-left:18px;border-left:3px solid var(--hl);
+    font-size:19px;line-height:1.5;color:var(--ink);font-weight:500;max-width:30em;
+  }
+
+  .form-sec{background:var(--ink);color:var(--paper);border-top:none}
+  .form-sec .sec-label{color:var(--hl)}
+  .form-sec h2{color:#fff}
+  .form-sec .sec-intro{color:#B9C2BB}
+  .form-note{font-size:13px;color:#8A958D}
+
+  footer{padding:36px 0 48px;border-top:1px solid var(--line);color:var(--ink-soft);font-size:13.5px}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer a{color:var(--ink-soft)}
+
+  @media (max-width:820px){
+    .hero .wrap{grid-template-columns:1fr;gap:48px}
+    .cv-stage{max-width:440px}
+    .steps{grid-template-columns:1fr}
+    .dims{grid-template-columns:1fr}
+    .who{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#"><span>Affinity<em style="font-style:normal;color:var(--pen)">_</em>Project</span></a>
+    <div class="header-cta mono">Diagnóstico gratis · resultado en minutos</div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Con ojo de reclutador, no de robot</div>
+      <h1>Descubre <span class="mark">por qué no te están llamando</span> a entrevistas</h1>
+      <p class="lead">Sube tu hoja de vida y cuéntanos a qué rol aspiras. Recibes en tu correo un <strong>diagnóstico honesto en PDF</strong>: qué está funcionando, qué te está frenando y qué corregir primero. Gratis.</p>
+      <div class="cta-row">
+        <a class="btn" href="#form">Pedir mi diagnóstico</a>
+        <span class="cta-note">No te cuesta nada</span>
+      </div>
+    </div>
+
+    <div class="cv-stage">
+      <div class="cv-badge">Así se ve tu diagnóstico</div>
+      <div class="cv">
+        <div class="cv-name">Andrea D.</div>
+        <div class="cv-role">Aspira a: Coordinadora de proyectos</div>
+        <hr>
+        <div><span class="strike">Encargada de la gestión comercial de la zona norte.</span></div>
+        <div><span class="strike">Responsable de apoyar los procesos del área.</span></div>
+        <div class="hl-line">Lideré 4 proyectos con presupuesto de $800M, entregados a tiempo.</div>
+        <hr>
+        <div>Alineación con el rol: <b>62%</b> · Logros cuantificados: <b>1 de 9</b></div>
+        <div>Palabras clave del rol ausentes: <b>5</b></div>
+      </div>
+      <div class="cv-ann ann-1">¿resultados?<br>¿contra qué meta?</div>
+      <div class="cv-ann ann-2 ann-ok">esto sí ✓</div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-label">Cómo funciona</div>
+    <h2>Así funciona</h2>
+    <div class="steps">
+      <div class="step"><span class="n">Paso 1</span><h3>Sube tu hoja de vida</h3><p>En PDF o Word, tal cual la tienes hoy. Nos dices a qué rol aspiras y, si quieres, pegas el link de una vacante real.</p></div>
+      <div class="step"><span class="n">Paso 2</span><h3>La analizamos contra ese rol</h3><p>Mi metodología de revisión (la misma que uso todos los días en selección) corre sobre tu hoja de vida, no sobre una plantilla. Nada genérico.</p></div>
+      <div class="step"><span class="n">Paso 3</span><h3>Recibes tu PDF en el correo</h3><p>Qué está bien, qué te está frenando y las 3 correcciones que más impacto tienen, en orden de prioridad.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-label">Qué incluye</div>
+    <h2>Siete cosas que un reclutador ve y tú no</h2>
+    <p class="sec-intro">Tu diagnóstico revisa el documento como se revisa en un proceso de selección real:</p>
+    <div class="dims">
+      <div class="dim"><span class="tick">✓</span><div><h3>Alineación con el rol.</h3> <p>Qué tan cerca está tu perfil del cargo que buscas, en porcentaje y sin inflar.</p></div></div>
+      <div class="dim"><span class="tick">✓</span><div><h3>La prueba de los 30 segundos.</h3> <p>Qué entiende (y qué no) quien lee tu hoja de vida en el primer vistazo.</p></div></div>
+      <div class="dim"><span class="tick">✓</span><div><h3>Logros vs. funciones.</h3> <p>Cuántas líneas dicen "encargado de..." y cuántas muestran resultados medibles.</p></div></div>
+      <div class="dim"><span class="tick">✓</span><div><h3>Filtros automáticos (ATS).</h3> <p>Si tu formato pasa los sistemas que filtran antes de que un humano te lea, y qué palabras clave te faltan.</p></div></div>
+      <div class="dim"><span class="tick">✓</span><div><h3>Estructura y extensión.</h3> <p>Orden, longitud y jerarquía: qué sobra, qué falta y qué está escondido.</p></div></div>
+      <div class="dim"><span class="tick">✓</span><div><h3>Señales de alerta.</h3> <p>Huecos sin explicar, saltos frecuentes y datos que juegan en contra.</p></div></div>
+      <div class="dim"><span class="tick">✓</span><div><h3>Tus 3 correcciones prioritarias.</h3> <p>Por dónde empezar hoy, en orden de impacto.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-label">Hablemos claro</div>
+    <div class="honest">
+      <h3>Lo que este diagnóstico no hace</h3>
+      <p>No te inventa experiencia. No infla tu porcentaje de alineación para que te sientas bien. No te promete empleo, porque nadie serio puede prometerte eso.</p>
+      <p>Te dice la verdad sobre tu hoja de vida, que es exactamente lo que necesitas para que empiecen a llamarte.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-label">Quién revisa</div>
+    <h2>Del otro lado del escritorio</h2>
+    <div class="who">
+      <div class="who-photo"><span class="hand" style="font-size:34px;color:var(--pen)">Pablo</span></div>
+      <div>
+        <p>Soy <strong>Pablo Vaca</strong>, psicólogo y reclutador en Affinity Talent. Llevo años corriendo procesos de selección y por mis manos pasan cientos de hojas de vida cada semana. Sé exactamente qué hace que una pase al siguiente filtro y qué hace que se descarte en 30 segundos.</p>
+        <p>Este diagnóstico existe porque me cansé de ver perfiles buenos quedarse por fuera por errores que se corrigen en una tarde.</p>
+        <blockquote>"La mayoría de las hojas de vida que descarto no las descarto por falta de experiencia. Las descarto porque <span class="mark">no me dicen nada</span>."</blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="form-sec" id="form">
+  <div class="wrap">
+    <div class="sec-label">Tu diagnóstico</div>
+    <h2>Pídelo aquí, llega a tu correo</h2>
+    <p class="sec-intro">Llénalo, sube tu archivo y el PDF te llega al correo en unos minutos.</p>
+    <iframe data-tally-src="https://tally.so/embed/ZjrOZB?alignLeft=1&hideTitle=1&dynamicHeight=1" loading="lazy" width="100%" height="600" frameborder="0" marginheight="0" marginwidth="0" title="Pide tu diagnóstico" style="background:#fff;border-radius:8px;max-width:760px"></iframe>
+    <p class="form-note" style="margin-top:14px">Gratis. Tu hoja de vida no se comparte con nadie y se elimina de nuestros sistemas a los 6 meses.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Affinity_Project · una línea de <a href="https://www.affinitytalent.co">Affinity Talent</a> · Colombia</div>
+    <div><a href="mailto:hola@affinitytalent.co">hola@affinitytalent.co</a></div>
+  </div>
+</footer>
+
+<script>var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(function(e){e.src=e.dataset.tallySrc})};if("undefined"!=typeof Tally)v();else{var s=d.createElement("script");s.src=w;s.onload=v;s.onerror=v;d.body.appendChild(s)}</script>
+</body>
+</html>
